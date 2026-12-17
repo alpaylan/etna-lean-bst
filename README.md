@@ -26,14 +26,20 @@ By hand:
 ```
 lake build
 lake exe etna list
-lake exe etna BST active <property|all> <strategy> [--seed N] [--size N] [--attempts N]
+lake exe etna BST active <property|all> <strategy> [--seed N] [--size N] [--attempts N] [--shrink] [--shrink-steps N]
 ```
 
 One JSON line per (property, strategy) run, on stdout: `workload`, `variant`, `property`,
-`strategy`, `seed`, `size`, `attempts`, `tests`, `discards`, `gen_errors`, `foundbug`, `time_s`,
-`counterexample` (the inputs' `repr`s in the test's argument order, or `null`). A run is
-deterministic in its seed, size and attempt budget. Defaults: `--seed 0 --size 10
+`strategy`, `seed`, `size`, `attempts`, `tests`, `discards`, `gen_errors`, `status`, `foundbug`,
+`time_s`, `counterexample` (the inputs' `repr`s in the test's argument order, or `null`). `status`
+is etna-cli's: `FoundBug` (a counterexample), `GaveUp` (every attempt discarded) or `Passed`. A
+run is deterministic in its seed, size and attempt budget. Defaults: `--seed 0 --size 10
 --attempts 200000`.
+
+`--shrink` adds a `shrunk` field to a failing run: the counterexample after greedy shrinking
+(etna-lean-lib's, over Plausible's `Shrinkable`; the trees' shrinker is derived), at most
+`--shrink-steps` steps (default 10000). It is a failing input by construction; the run's
+generation, `tests` and `counterexample` are the same as without `--shrink`.
 
 ### Mutants and the `active` variant
 
@@ -95,9 +101,11 @@ workload does (below).
 
 `results/bst-seed0.jsonl`: every (variant, property, strategy), seed 0, size 10, 10^5 attempts
 per run (the variant field there is the mutant's name: the campaign ran on the per-mutant
-modules of the monorepo port). `etna.toml` lists, per mutation, the properties the campaign
-found, with the counterexample of each strategy that found it as a witness (the runner's
-`repr`s with whitespace collapsed, each non-atomic argument in parentheses, in argument order).
+modules of the monorepo port; the campaign predates the `status` field). `etna.toml` lists, per
+mutation, the properties the campaign found, with one witness per strategy that found it: the
+shrunk counterexample of that seed-0 campaign row (the row rerun with the mutant activated, same
+seed, size and attempts, plus `--shrink`; the runner's `repr`s with whitespace collapsed, each
+non-atomic argument in parentheses, in argument order).
 
 - Correct code `Sf`: no failure on any property under either strategy.
 - Campaign `results/bst-seed0.jsonl` (seed 0, 10^5 attempts per run): **52 of ETNA's 53 BST tasks
@@ -135,10 +143,6 @@ results/bst-seed0.jsonl       the campaign
 
 ## Open questions
 
-- **Metric schema.** The runner prints `foundbug` (a boolean) and no `status` field. etna-cli
-  stores every JSON line of a run as a metric, but its trial bookkeeping and reports look at
-  `status` (`FoundBug`, `TimedOut`, ...). Whether the runner (in etna-lean-lib) should also print
-  `status` is open.
 - **Attempt budget vs timeout.** `solve` uses the runner's default budget (200000 attempts) and
   relies on etna-cli's timeout to stop a run; the runner prints its line only at the end, so a
   run killed by the timeout records no counts.
