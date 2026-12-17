@@ -1,4 +1,4 @@
-import EtnaLean.BST.Gen.SpecSf
+import EtnaLean.BST.Variants.SpecSf
 /-!
 # A defect of ETNA's Coq BST workload: metamorphic properties compare trees by shape
 

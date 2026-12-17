@@ -6,16 +6,13 @@ workload code itself, trusting nothing beyond Lean's kernel. Part of
 [Ephyra](https://github.com/datadog-labs/ephyra)'s bug quantification work.
 
 ```
-EtnaLean/BST/Gen/              the per-mutant modules the claims import: Sf, Sb_<m>, SpecSf, SpecSb_<m>
+EtnaLean/BST/Variants/         Impl.lean and Spec.lean with each marauders variant active, one namespace each: Sf, Sb_<m>, SpecSf, SpecSb_<m>
 EtnaLean/BST/Lib/              the correct-code library (Sf satisfies every property on valid inputs)
 EtnaLean/BST/Claims/<m>/       Pred.lean (the blind predicate), Claims.lean, CLAIMS.md, Axioms.lean
 EtnaLean/BST/Claims/Union6Assoc.lean   union_6 satisfies UnionUnionAssoc
 EtnaLean/BST/Findings.lean     defects found in the ETNA workload itself
 axioms.txt                     #print axioms of every main theorem
 ```
-
-The `Gen/` modules are the marauders variants of `Impl.lean` expanded one per namespace (copied
-from the monorepo port, whose generator their header lines name).
 
 Build and check, from the repo root:
 

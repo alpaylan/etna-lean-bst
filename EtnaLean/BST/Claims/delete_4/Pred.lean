@@ -1,6 +1,6 @@
-import EtnaLean.BST.Gen.Sb_delete_4
-import EtnaLean.BST.Gen.SpecSb_delete_4
-import EtnaLean.BST.Gen.SpecSf
+import EtnaLean.BST.Variants.Sb_delete_4
+import EtnaLean.BST.Variants.SpecSb_delete_4
+import EtnaLean.BST.Variants.SpecSf
 /-!
 # BST/delete_4: the claim's input, validity, P, and the blind predicate b
 

@@ -1,4 +1,4 @@
-import EtnaLean.BST.Gen.SpecSb_union_6
+import EtnaLean.BST.Variants.SpecSb_union_6
 /-!
 # The ETNA task `union_6` / UnionUnionAssoc cannot be found (with bindings equivalence)
 

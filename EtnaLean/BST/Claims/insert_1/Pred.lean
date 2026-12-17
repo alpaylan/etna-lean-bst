@@ -1,6 +1,6 @@
-import EtnaLean.BST.Gen.Sb_insert_1
-import EtnaLean.BST.Gen.SpecSb_insert_1
-import EtnaLean.BST.Gen.SpecSf
+import EtnaLean.BST.Variants.Sb_insert_1
+import EtnaLean.BST.Variants.SpecSb_insert_1
+import EtnaLean.BST.Variants.SpecSf
 /-!
 # BST/insert_1: the claim's input, validity, P, and the blind predicate b
 

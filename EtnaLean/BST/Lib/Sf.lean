@@ -1,12 +1,12 @@
 import EtnaLean.BST.Lib.Tree
-import EtnaLean.BST.Gen.SpecSf
+import EtnaLean.BST.Variants.SpecSf
 /-!
 # The correct BST code `Sf` against the specification
 
-For the correct code (`Gen/Sf.lean`): every operation keeps the BST invariant, `find` is the
+For the correct code (`Variants/Sf.lean`): every operation keeps the BST invariant, `find` is the
 list lookup `L_find` of the in-order bindings, and each operation's bindings are its list model
 (`L_insert`, `deleteKey`, `L_sort ∘ L_unionBy`). The last section proves the direct properties
-of `Gen/SpecSf.lean` (the ones fix correctness uses) on every valid input.
+of `Variants/SpecSf.lean` (the ones fix correctness uses) on every valid input.
 
 Proof guide: `rocq-etna/bst/BstLib.v` and `BstSf.v`. Lookups and union use `Option.or`:
 `(find k t1).or (find k t2)` is `find k t1` if that is `some`, else `find k t2`.
