@@ -6,8 +6,9 @@ import EtnaLean.BST.Impl
 Ported from Michael Hicks' Lean + Basalt BST workload,
 https://github.com/mwhicks1/etna-lean-bst-basalt at commit 918e11b (`Bst/Gen.lean`:
 `Tree.genDirect`, `Tree.genByInsertion`), to this workload's `BST.Tree` (`E` / `T l k v r`).
-The code is that file's, with `.leaf` / `.node` renamed to `E` / `T` and `t.insert k v` written
-`BST.Impl.insert k v t`.
+The code is that file's, in namespace `BasaltBst`, with `.leaf` / `.node` renamed to `E` / `T` and
+`t.insert k v` written `BST.Impl.insert k v t`; its `Tree.gen` (the choice by strategy name) is
+`BasaltBst.strategies` (`Props.lean`).
 
 - `genDirect lo hi`: a tree with keys in `[lo, hi]` and values in `[0, 99]`. `k - 1` is `Nat`
   subtraction, as there: for `k = 0` the left subtree's range is `[lo, 0]`, so it may repeat key `0`
