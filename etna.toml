@@ -1,7 +1,7 @@
 name = "bst-lean"
 language = "Lean"
 description = "Binary Search Tree property-based testing workload (Lean 4)."
-strategies = ["bespoke", "typeBased"]
+strategies = ["bespoke", "typeBased", "basaltDirect", "basaltByInsertion"]
 
 mutations = [
   "insert_1",

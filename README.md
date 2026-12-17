@@ -6,7 +6,8 @@ BST property-based testing workload for
 ETNA's classic binary search tree workload, ported to native Lean 4 (no extraction): an
 implementation of insert, delete and union over `Nat`-keyed trees, 8 mutants, 18 properties and
 2 generator strategies. Source: github.com/jwshii/etna, `workloads/Coq/BST` (line-by-line port)
-and `workloads/Haskell/BST` (where the Coq workload deviates from the original).
+and `workloads/Haskell/BST` (where the Coq workload deviates from the original). Two more
+strategies, in the `basalt/` subpackage, run the same properties under Basalt generators.
 
 Depends on [etna-lean-lib](https://github.com/alpaylan/etna-lean-lib) (the property notation,
 the seeded test loop and the runner; it brings
@@ -82,6 +83,9 @@ the crates.io release 0.0.13 does not know Lean yet.
 
 In both, every `nat` argument is QuickChick's `arbitrary`: uniform in `[0, size]`.
 
+`basaltDirect` and `basaltByInsertion` are Basalt generators, in the `basalt/` subpackage
+([Basalt strategies](#basalt-strategies)).
+
 ## Properties
 
 18 properties of `workloads/Coq/BST/Src/Spec.v` (`EtnaLean/BST/Spec.lean`): validity
@@ -119,6 +123,71 @@ skips it: the 52 found tasks and that inactive one are ETNA's 53.
   found**, and no failure outside the task list. The one miss cannot be found (below); `etna.toml`
   keeps it as an inactive task.
 
+## Basalt strategies
+
+Two more strategies, `basaltDirect` and `basaltByInsertion`, run the same 18 properties (the active
+`Impl.lean`'s `Spec.props`, called, not copied) under [Basalt](https://github.com/hgoldstein95/basalt)
+(commit `ffca97ec79534b2f75b50058cfb8655a24416920`), a library of random generators for PBT.
+
+**Packaging.** Basalt requires Mathlib (`v4.36.0`) and SplitMix, so it lives in its own Lake package,
+`basalt/` (`basalt/lakefile.lean`, its own `lake-manifest.json`): it requires this workload
+(`require «etna-lean-bst» from ".."`, which brings etna-lean-lib) and Basalt. The root package does
+not depend on it and stays Mathlib-free. There is one Plausible in `basalt/`: etna-lean-lib's
+(`v4.36.0`) and Mathlib `v4.36.0`'s (`main`) are the same commit, `054b228`, so nothing is overridden.
+
+**Generators** (`basalt/BasaltBst/Gen.lean`) are ported from Michael Hicks' Lean + Basalt BST
+workload, [mwhicks1/etna-lean-bst-basalt](https://github.com/mwhicks1/etna-lean-bst-basalt) at commit
+`918e11b` (`Bst/Gen.lean`), to this workload's `Tree`. Neither that repository nor this one has a
+license file; the header of `Gen.lean` names the source too.
+
+- `basaltDirect`: `Tree.genDirect 0 20`: a leaf or (weight 1 each) a node with a key in `[lo, hi]`, a
+  value in `[0, 99]` and subtrees over `[lo, k - 1]` and `[k + 1, hi]`. `k - 1` is `Nat` subtraction,
+  so for `k = 0` the left subtree may repeat key 0: about 8% of the base runs' inputs are not BSTs and
+  are discarded.
+- `basaltByInsertion`: `Tree.genByInsertion 0 20`: Basalt's `listOf` key-value pairs (keys in
+  `[0, 20]`, values in `[0, 99]`) inserted into `E` with `genInsert`, a generator-only copy of the
+  correct `insert` that marauders does not mutate. The original inserts with the implementation under
+  test; here, as in this workload's other generators, the input distribution does not depend on the
+  active mutant.
+
+Each property draws its arguments in its argument order, the trees from the generator and every `Nat`
+uniform in `[0, 10]` (`chooseNat 0 10`, as the Plausible strategies' `Gen.chooseNat` at the default
+size), then `assume`s on `none` and `check`s on `some b` (`basalt/BasaltBst/Props.lean`).
+
+**Running.** Before the first Basalt run in a checkout (for etna-cli: in its copy of the workload,
+before any Basalt experiment), fetch Mathlib's build cache in `basalt/`. Without it, Lake builds
+Mathlib from source, under etna-cli inside a timed solve.
+
+```
+cd basalt
+lake exe cache get
+lake build
+lake exe etna_basalt BST active <property|all> <basaltDirect|basaltByInsertion> [--seed N] [--attempts N]
+```
+
+The JSON line is the root runner's. A run tests the Basalt property at its `IO` interpretation
+(SplitMix), the generator reseeded with `SplitMix.ofSeed seed` before each property, so it is deterministic in its
+seed and attempt budget. It makes at most `--attempts` attempts (discards included, default 200000) or
+stops at the first failure, as the root runner does. `size` is always 10, `gen_errors` always 0
+(a Basalt draw cannot fail), and there is no `--shrink`.
+
+`steps.json` dispatches on the strategy (a `Match` over the tags `plausible` and `basalt`): the
+Plausible strategies run `lake exe etna ...` at the root, the Basalt ones `lake exe etna_basalt ...`
+in `basalt/`. The build step is the root's `lake build` alone (etna-cli's build steps do not get the
+strategy), so a Plausible experiment never touches Mathlib. As a result the first Basalt solve after each
+mutation rebuilds `Impl.lean`'s dependents and `BasaltBst` (`lake exe` does it) inside etna-cli's
+timeout. The runner's `time_s` does not include that build.
+
+**Results.** `results/bst-basalt-seed0.jsonl`: every (variant, property, Basalt strategy), seed 0,
+10^5 attempts per run (the `variant` field there is the activated mutant, `Sf` for the base code, as in
+`results/bst-seed0.jsonl`).
+
+- Base code: all 36 runs `Passed` (no `GaveUp`).
+- Under each of the two strategies, the failures found are exactly the 52 (mutation, property) pairs of
+  `etna.toml`'s task list: none missing, none extra (and `union_6` / UnionUnionAssoc is not found
+  either). Median tests to the failure: 12 (`basaltDirect`) and 11 (`basaltByInsertion`); the most
+  is 2516 (`union_8` / UnionPost under `basaltByInsertion`).
+
 ## Findings about ETNA's BST workload
 
 1. **The Coq metamorphic properties compare trees by shape.** Spec.v uses `tree_eqb`; the
@@ -147,6 +216,11 @@ EtnaLean/BST/Registry.lean    the workload for the runner (variant `active`)
 Main.lean                     the runner (`Etna.runMain`, from etna-lean-lib)
 etna.toml, marauder.toml, steps.json   the Etna workload description
 results/bst-seed0.jsonl       the campaign
+basalt/                       the Basalt strategies (a separate Lake package; "Basalt strategies")
+  BasaltBst/Gen.lean          the ported generators
+  BasaltBst/Props.lean        the properties as Basalt properties
+  BasaltBst/Main.lean         the runner `etna_basalt`
+results/bst-basalt-seed0.jsonl   the Basalt strategies' campaign
 ```
 
 ## Open questions
