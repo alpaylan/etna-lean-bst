@@ -30,7 +30,7 @@ lake exe etna list
 lake exe etna BST active <property|all> <strategy> [--seed N] [--size N] [--attempts N] [--shrink] [--shrink-steps N]
 ```
 
-One JSON line per (property, strategy) run, on stdout: `workload`, `variant`, `property`,
+One JSON line per (property, strategy) run, on stdout: `variant`, `property`,
 `strategy`, `seed`, `size`, `attempts`, `tests`, `discards`, `gen_errors`, `status`, `foundbug`,
 `time_s`, `counterexample` (the inputs' `repr`s in the test's argument order, or `null`). `status`
 is etna-cli's: `FoundBug` (a counterexample), `GaveUp` (every attempt discarded) or `Passed`. A
