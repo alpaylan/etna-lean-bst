@@ -14,8 +14,9 @@ The code is that file's, in namespace `BasaltBst`, with `.leaf` / `.node` rename
   subtraction, as there: for `k = 0` the left subtree's range is `[lo, 0]`, so it may repeat key `0`
   (a tree that is not a BST, which the properties discard).
 - `genByInsertion lo hi`: `listOf` key-value pairs (keys in `[lo, hi]`, values in `[0, 99]`) inserted
-  into `E` with the active `Impl.insert`, so with a mutant's `insert` when one is active (as there:
-  `t.insert` is the implementation under test).
+  into `E` with `genInsert`, a private copy of the correct `insert` that marauders does not mutate.
+  (The original inserts with the implementation under test; here, as in this workload's other
+  generators, the input distribution does not depend on the active mutant.)
 -/
 
 namespace BasaltBst
@@ -40,11 +41,19 @@ def Tree.genDirect [Gen G] (lo hi : Nat) : G Tree := do
     ] (by simp)
 partial_fixpoint
 
+/-- Generator-only correct insert (`BST.Impl.insert`'s base code, not subject to mutation). -/
+def genInsert (k v : Nat) : Tree → Tree
+  | E => T E k v E
+  | T l k' v' r =>
+    if k < k' then T (genInsert k v l) k' v' r
+    else if k' < k then T l k' v' (genInsert k v r)
+    else T l k' v r
+
 def Tree.genByInsertion [Gen G] (lo hi : Nat) (h : lo ≤ hi := by gen_side_condition) : G Tree := do
   let kvs ← listOf (do
     let k ← chooseNat lo hi h
     let v ← chooseNat 0 valueBound (by omega)
     pure (k, v))
-  pure (kvs.foldl (fun t (k, v) => BST.Impl.insert k v t) E)
+  pure (kvs.foldl (fun t (k, v) => genInsert k v t) E)
 
 end BasaltBst
