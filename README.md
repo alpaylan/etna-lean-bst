@@ -111,9 +111,17 @@ found it: the shrunk counterexample of that seed-0 campaign row (the row rerun w
 seed, size and attempts, plus `--shrink`; the runner's `repr`s with whitespace collapsed, each
 non-atomic argument in parentheses, in argument order).
 
+`etna.toml` starts with a baseline group (`mutations = []`, all 18 properties, no witnesses), so
+etna-cli runs the correct code too. Each mutation group has a `[tasks.injection]` block (`kind =
+"marauders"`, the line of the variant's header in `EtnaLean/BST/Impl.lean` and the function it is
+in) and a `[tasks.bug]` block (the invariant the mutant breaks, and how). The `union_6` group also
+lists `UnionUnionAssoc` with `inactive = true` and the reason (finding 2 below), so etna-cli
+skips it: the 52 found tasks and that inactive one are ETNA's 53.
+
 - Correct code `Sf`: no failure on any property under either strategy.
 - Campaign `results/bst-seed0.jsonl` (seed 0, 10^5 attempts per run): **52 of ETNA's 53 BST tasks
-  found**, and no failure outside the task list. The one miss cannot be found (below).
+  found**, and no failure outside the task list. The one miss cannot be found (below); `etna.toml`
+  keeps it as an inactive task.
 
 ## Basalt strategies
 

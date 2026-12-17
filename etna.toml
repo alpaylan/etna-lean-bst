@@ -14,6 +14,31 @@ mutations = [
   "union_8",
 ]
 
+# Baseline: no mutation active (marauders reset_all), i.e. the correct code; every property
+# should pass.
+[[tasks]]
+mutations = []
+tasks = [
+  { property = "InsertValid" },
+  { property = "DeleteValid" },
+  { property = "UnionValid" },
+  { property = "InsertPost" },
+  { property = "DeletePost" },
+  { property = "UnionPost" },
+  { property = "InsertModel" },
+  { property = "DeleteModel" },
+  { property = "UnionModel" },
+  { property = "InsertInsert" },
+  { property = "InsertDelete" },
+  { property = "InsertUnion" },
+  { property = "DeleteInsert" },
+  { property = "DeleteDelete" },
+  { property = "DeleteUnion" },
+  { property = "UnionDeleteInsert" },
+  { property = "UnionUnionIdem" },
+  { property = "UnionUnionAssoc" },
+]
+
 [[tasks]]
 mutations = ["insert_1"]
 tasks = [
@@ -24,6 +49,16 @@ tasks = [
   { property = "DeleteInsert", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) 8 8 0)" }, { input = "((BST.Tree.T (BST.Tree.E) 1 0 (BST.Tree.E)) 0 0 0)" }] },
   { property = "UnionDeleteInsert", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) BST.Tree.E 1 0)" }] },
 ]
+
+[tasks.injection]
+kind = "marauders"
+files = ["EtnaLean/BST/Impl.lean"]
+locations = [{ file = "EtnaLean/BST/Impl.lean", line = 29, symbol = "BST.Impl.insert" }]
+
+[tasks.bug]
+short_name = "insert_1"
+invariant = "insert k v t must return a BST whose bindings are those of t with k bound to v (added if absent, updated if present); every other binding of t is kept."
+how_triggered = "On a non-empty tree T l k' v' r, insert ignores l, k', v' and r and returns the singleton T E k v E, so inserting into any non-empty tree discards the existing tree (e.g. inserting key 0 into T E 5 0 E loses key 5)."
 
 [[tasks]]
 mutations = ["insert_2"]
@@ -37,6 +72,16 @@ tasks = [
   { property = "UnionDeleteInsert", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) BST.Tree.E 1 0)" }] },
 ]
 
+[tasks.injection]
+kind = "marauders"
+files = ["EtnaLean/BST/Impl.lean"]
+locations = [{ file = "EtnaLean/BST/Impl.lean", line = 33, symbol = "BST.Impl.insert" }]
+
+[tasks.bug]
+short_name = "insert_2"
+invariant = "insert k v t must return a BST whose bindings are those of t with k bound to v (added if absent, updated if present); every other binding of t is kept."
+how_triggered = "The k' < k branch is missing: whenever k is not below the node's key k', the node is rebuilt as T l k' v r, so a key greater than k' is never inserted into the right subtree: the node keeps key k' but takes the new value v, and the new key is lost."
+
 [[tasks]]
 mutations = ["insert_3"]
 tasks = [
@@ -47,6 +92,16 @@ tasks = [
   { property = "InsertUnion", witnesses = [{ input = "(BST.Tree.E (BST.Tree.T (BST.Tree.E) 2 0 (BST.Tree.E)) 2 1)" }, { input = "(BST.Tree.E (BST.Tree.T (BST.Tree.E) 7 0 (BST.Tree.E)) 7 1)" }] },
   { property = "UnionDeleteInsert", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 4 0 (BST.Tree.E)) BST.Tree.E 4 1)" }, { input = "((BST.Tree.T (BST.Tree.E) 10 0 (BST.Tree.E)) BST.Tree.E 10 1)" }] },
 ]
+
+[tasks.injection]
+kind = "marauders"
+files = ["EtnaLean/BST/Impl.lean"]
+locations = [{ file = "EtnaLean/BST/Impl.lean", line = 38, symbol = "BST.Impl.insert" }]
+
+[tasks.bug]
+short_name = "insert_3"
+invariant = "insert k v t must return a BST whose bindings are those of t with k bound to v (added if absent, updated if present); every other binding of t is kept."
+how_triggered = "The equal-key case returns T l k' v' r, keeping the old value v' instead of the new v, so updating a key that is already present is a no-op (e.g. inserting key 8 with value 1 into T E 8 0 E leaves find 8 = some 0)."
 
 [[tasks]]
 mutations = ["delete_4"]
@@ -60,6 +115,16 @@ tasks = [
   { property = "UnionDeleteInsert", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) BST.Tree.E 1 0)" }] },
 ]
 
+[tasks.injection]
+kind = "marauders"
+files = ["EtnaLean/BST/Impl.lean"]
+locations = [{ file = "EtnaLean/BST/Impl.lean", line = 58, symbol = "BST.Impl.delete" }]
+
+[tasks.bug]
+short_name = "delete_4"
+invariant = "delete k t must return a BST whose bindings are those of t without k; every other binding of t is kept."
+how_triggered = "Both recursive branches return delete k l (resp. delete k r) without rebuilding the node T _ k' v' _, so deleting a key that is not at the root drops the root and its whole other subtree (e.g. deleting the absent key 1 from T E 0 0 E returns E)."
+
 [[tasks]]
 mutations = ["delete_5"]
 tasks = [
@@ -71,6 +136,16 @@ tasks = [
   { property = "UnionDeleteInsert", witnesses = [{ input = "((BST.Tree.T (BST.Tree.T (BST.Tree.E) 4 0 (BST.Tree.E)) 5 0 (BST.Tree.E)) BST.Tree.E 4 1)" }, { input = "((BST.Tree.T (BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) 1 0 (BST.Tree.E)) BST.Tree.E 0 1)" }] },
 ]
 
+[tasks.injection]
+kind = "marauders"
+files = ["EtnaLean/BST/Impl.lean"]
+locations = [{ file = "EtnaLean/BST/Impl.lean", line = 64, symbol = "BST.Impl.delete" }]
+
+[tasks.bug]
+short_name = "delete_5"
+invariant = "delete k t must return a BST whose bindings are those of t without k; every other binding of t is kept."
+how_triggered = "The two comparisons are swapped: k' < k recurses into the left subtree and k < k' into the right one, so a key that is not at the node is searched for on the wrong side and is not removed; only a key found at the node itself is deleted correctly."
+
 [[tasks]]
 mutations = ["union_6"]
 tasks = [
@@ -81,7 +156,18 @@ tasks = [
   { property = "DeleteUnion", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 2 0 (BST.Tree.E)) (BST.Tree.T (BST.Tree.E) 2 0 (BST.Tree.E)) 2)" }] },
   { property = "UnionDeleteInsert", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 13 0 (BST.Tree.E)) BST.Tree.E 0 0)" }, { input = "((BST.Tree.T (BST.Tree.E) 1 0 (BST.Tree.E)) BST.Tree.E 0 0)" }] },
   { property = "UnionUnionIdem", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)))" }] },
+  { property = "UnionUnionAssoc", inactive = true, reason = "Unsolvable under the map semantics: union_6 concatenates in-order lists, so union is associative as a map on every input (proved for every input whose three sizes sum below the fuel, 100000: EtnaLean/BST/Claims/Union6Assoc.lean, unionUnionAssoc_holds, on the bug-quantification-proofs branch). ETNA's Tasks.py lists this task only because Coq's Spec.v compares trees by shape." },
 ]
+
+[tasks.injection]
+kind = "marauders"
+files = ["EtnaLean/BST/Impl.lean"]
+locations = [{ file = "EtnaLean/BST/Impl.lean", line = 89, symbol = "BST.Impl.union_" }]
+
+[tasks.bug]
+short_name = "union_6"
+invariant = "union l r must return a BST holding the bindings of both trees, with l's value on a key both trees have."
+how_triggered = "For two non-empty trees, union_ does not split the right tree around the left root's key k: it returns T l k v (T (union_ r l' f') k' v' r'), hanging the right tree's root to the right of k. The result's in-order list is the left tree's followed by the right tree's, so as soon as the right tree has a key at most k the result is not a BST (two singletons with the same key already duplicate it)."
 
 [[tasks]]
 mutations = ["union_7"]
@@ -95,6 +181,16 @@ tasks = [
   { property = "UnionUnionAssoc", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) (BST.Tree.T (BST.Tree.E) 12 0 (BST.Tree.E)) (BST.Tree.T (BST.Tree.E) 1 0 (BST.Tree.E)))" }] },
 ]
 
+[tasks.injection]
+kind = "marauders"
+files = ["EtnaLean/BST/Impl.lean"]
+locations = [{ file = "EtnaLean/BST/Impl.lean", line = 94, symbol = "BST.Impl.union_" }]
+
+[tasks.bug]
+short_name = "union_7"
+invariant = "union l r must return a BST holding the bindings of both trees, with l's value on a key both trees have."
+how_triggered = "For two non-empty trees: equal root keys merge the subtrees pairwise; when k < k' the right tree is hung to the right of k without splitting it (T l k v (T (union_ r l' f') k' v' r')), so keys of l' below k end up right of k and the result is not a BST; and when k' < k the arguments are swapped, so on a key both trees have the right tree's value wins."
+
 [[tasks]]
 mutations = ["union_8"]
 tasks = [
@@ -105,3 +201,13 @@ tasks = [
   { property = "UnionDeleteInsert", witnesses = [{ input = "((BST.Tree.T (BST.Tree.T (BST.Tree.T (BST.Tree.E) 8 0 (BST.Tree.E)) 9 0 (BST.Tree.E)) 10 0 (BST.Tree.E)) (BST.Tree.T (BST.Tree.T (BST.Tree.E) 8 1 (BST.Tree.E)) 12 0 (BST.Tree.E)) 9 0)" }] },
   { property = "UnionUnionAssoc", witnesses = [{ input = "((BST.Tree.T (BST.Tree.T (BST.Tree.E) 13 0 (BST.Tree.E)) 14 0 (BST.Tree.E)) (BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) (BST.Tree.T (BST.Tree.E) 14 1 (BST.Tree.E)))" }] },
 ]
+
+[tasks.injection]
+kind = "marauders"
+files = ["EtnaLean/BST/Impl.lean"]
+locations = [{ file = "EtnaLean/BST/Impl.lean", line = 101, symbol = "BST.Impl.union_" }]
+
+[tasks.bug]
+short_name = "union_8"
+invariant = "union l r must return a BST holding the bindings of both trees, with l's value on a key both trees have."
+how_triggered = "For two non-empty trees the k < k' case now splits l' around k with below/above, so the result stays a BST, but the k' < k case still swaps the arguments (union_ (T l' k' v' r') (T l k v r) f'), so on a key both trees have the right tree's value wins instead of the left's; the union, insert-union and delete-union laws fail on overlapping keys."
