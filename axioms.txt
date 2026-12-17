@@ -1,0 +1,123 @@
+# #print axioms for every main theorem (allowed: propext, Classical.choice, Quot.sound)
+# produced with `lake lean <file>` from the repo root (`lake env lean` cannot resolve EtnaLean.* across the two packages)
+
+== EtnaLean/BST/Lib/Axioms.lean
+'BST.SpecLib.isBST_T_iff' depends on axioms: [propext, Quot.sound]
+'BST.SpecLib.mem_keys_iff_mem_map_toList' depends on axioms: [propext]
+'BST.Sf.find_eq_L_find' depends on axioms: [propext, Quot.sound]
+'BST.SpecLib.sorted_toList' depends on axioms: [propext, Quot.sound]
+'BST.Sf.find_isSome_iff_mem_keys' depends on axioms: [propext, Quot.sound]
+'BST.Sf.isBST_insert' depends on axioms: [propext, Quot.sound]
+'BST.Sf.toList_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Sf.find_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Sf.isBST_join' depends on axioms: [propext, Quot.sound]
+'BST.Sf.toList_join' depends on axioms: [propext]
+'BST.Sf.isBST_delete' depends on axioms: [propext, Quot.sound]
+'BST.Sf.toList_delete' depends on axioms: [propext, Quot.sound]
+'BST.Sf.find_delete' depends on axioms: [propext, Quot.sound]
+'BST.Sf.find_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Sf.find_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.SpecLib.eq_of_sorted_of_L_find_eq' depends on axioms: [propext, Quot.sound]
+'BST.Sf.isBST_union_' depends on axioms: [propext, Quot.sound]
+'BST.Sf.find_union_' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Sf.toList_union_' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Sf.isBST_union' depends on axioms: [propext, Quot.sound]
+'BST.Sf.find_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Sf.toList_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.SpecSf.prop_InsertPost_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.SpecSf.prop_InsertModel_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.SpecSf.prop_DeletePost_valid' depends on axioms: [propext, Quot.sound]
+'BST.SpecSf.prop_DeleteModel_valid' depends on axioms: [propext, Quot.sound]
+'BST.SpecSf.prop_UnionValid_valid' depends on axioms: [propext, Quot.sound]
+'BST.SpecSf.prop_UnionPost_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.SpecSf.prop_UnionModel_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== EtnaLean/BST/Claims/insert_1/Axioms.lean
+'BST.Claims.insert_1.bug_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.insert_1.fix_correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.insert_1.fix_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.insert_1.fix_changes_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== EtnaLean/BST/Claims/insert_2/Axioms.lean
+'BST.Claims.insert_2.bug_soundness' depends on axioms: [propext, Quot.sound]
+'BST.Claims.insert_2.fix_correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.insert_2.fix_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.insert_2.footprint_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== EtnaLean/BST/Claims/insert_3/Axioms.lean
+'BST.Claims.insert_3.bug_soundness' depends on axioms: [propext, Quot.sound]
+'BST.Claims.insert_3.fix_correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.insert_3.fix_soundness' depends on axioms: [propext, Quot.sound]
+
+== EtnaLean/BST/Claims/delete_4/Axioms.lean
+'BST.Claims.delete_4.bug_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.delete_4.fix_correctness' depends on axioms: [propext, Quot.sound]
+'BST.Claims.delete_4.fix_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== EtnaLean/BST/Claims/delete_5/Axioms.lean
+'BST.Claims.delete_5.bug_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.delete_5.fix_correct' depends on axioms: [propext, Quot.sound]
+'BST.Claims.delete_5.fix_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.delete_5.fix_changes_on_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== EtnaLean/BST/Claims/union_6/Axioms.lean
+'BST.Claims.union_6.bug_soundness' depends on axioms: [propext, Quot.sound]
+'BST.Claims.union_6.bug_soundness_refuted_without_fuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.union_6.fix_correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.union_6.fix_correctness_refuted_without_fuel' depends on axioms: [propext, Quot.sound]
+'BST.Claims.union_6.fix_soundness_refuted' depends on axioms: [propext]
+'BST.Claims.union_6.fix_soundness_toList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.union_6.PU_congr_toList' depends on axioms: [propext, Quot.sound]
+'BST.Claims.union_6.P_iff_PU' depends on axioms: [propext, Quot.sound]
+'BST.Claims.union_6.Pf_iff_PU' depends on axioms: [propext]
+'BST.Claims.union_6.fix_soundness_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.union_6.footprint_sound' depends on axioms: [propext, Quot.sound]
+'BST.Claims.union_6.footprint_exact' depends on axioms: [propext, Quot.sound]
+'BST.Claims.union_6.not_agree_of_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.union_6.not_agree_not_member' depends on axioms: [propext]
+
+== EtnaLean/BST/Claims/union_7/Axioms.lean
+'BST.Claims.union_7.bug_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.union_7.bug_sound_refuted_without_fuel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.union_7.fix_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.union_7.fix_correct_refuted_without_fuel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.union_7.fix_sound_refuted' depends on axioms: [propext]
+'BST.Claims.union_7.Sb_union_eq_Sf_union_iff_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.union_7.footprint_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.union_7.footprint_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.union_7.agree_eq_false_of_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.union_7.incompleteness_witness' depends on axioms: [propext]
+'BST.Claims.union_7.collateral_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.union_7.P_iff_Pf_of_toList_eq' depends on axioms: [propext, Quot.sound]
+
+== EtnaLean/BST/Claims/union_8/Axioms.lean
+'BST.Claims.union_8.bug_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.union_8.fix_correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.union_8.fix_soundness_refuted' depends on axioms: [propext]
+'BST.Claims.union_8.footprint_sound' depends on axioms: [propext, Quot.sound]
+'BST.Claims.union_8.footprint_exact' depends on axioms: [propext, Quot.sound]
+'BST.Claims.union_8.noSwap_false_of_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BST.Claims.union_8.fsWitness_shape_only' depends on axioms: [propext]
+'BST.Claims.union_8.missWitness_fails_P' depends on axioms: [propext]
+'BST.Claims.union_8.fix_correctness_refuted_without_fuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Findings and Union6Assoc: `lake lean` on a file with these lines
+   import EtnaLean.BST.Findings
+   import EtnaLean.BST.Claims.Union6Assoc
+   #print axioms BST.Findings.insertInsert_shape
+   #print axioms BST.Findings.insertDelete_shape
+   #print axioms BST.Findings.insertUnion_shape
+   #print axioms BST.Findings.deleteInsert_shape
+   #print axioms BST.Findings.deleteDelete_shape
+   #print axioms BST.Findings.deleteUnion_shape
+   #print axioms BST.Findings.unionDeleteInsert_shape
+   #print axioms BST.Claims.Union6Assoc.unionUnionAssoc_holds
+
+'BST.Findings.insertInsert_shape' depends on axioms: [propext]
+'BST.Findings.insertDelete_shape' depends on axioms: [propext]
+'BST.Findings.insertUnion_shape' depends on axioms: [propext]
+'BST.Findings.deleteInsert_shape' depends on axioms: [propext]
+'BST.Findings.deleteDelete_shape' depends on axioms: [propext]
+'BST.Findings.deleteUnion_shape' depends on axioms: [propext]
+'BST.Findings.unionDeleteInsert_shape' depends on axioms: [propext]
+'BST.Claims.Union6Assoc.unionUnionAssoc_holds' depends on axioms: [propext, Quot.sound]

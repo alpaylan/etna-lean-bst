@@ -14,3 +14,30 @@ require «etna-lean-lib» from git "https://github.com/alpaylan/etna-lean-lib" @
 /-- The ETNA runner: `lake exe etna BST active <property|all> <strategy> [options]`. -/
 @[default_target] lean_exe etna where
   root := `Main
+
+/-- The bug quantification proofs: the per-mutant modules (`Gen/`: the marauders variants of
+`Impl.lean` side by side, one namespace each), the correct-code library (`Lib/`), the claims per
+mutant (`Claims/<m>/`) and the findings about ETNA's workload. `Claims/*/Axioms.lean` and
+`Lib/Axioms.lean` are checks run with `lake env lean`, not part of the build. -/
+@[default_target] lean_lib BSTProofs where
+  roots := #[
+    `EtnaLean.BST.Gen.Sf, `EtnaLean.BST.Gen.SpecSf,
+    `EtnaLean.BST.Gen.Sb_insert_1, `EtnaLean.BST.Gen.SpecSb_insert_1,
+    `EtnaLean.BST.Gen.Sb_insert_2, `EtnaLean.BST.Gen.SpecSb_insert_2,
+    `EtnaLean.BST.Gen.Sb_insert_3, `EtnaLean.BST.Gen.SpecSb_insert_3,
+    `EtnaLean.BST.Gen.Sb_delete_4, `EtnaLean.BST.Gen.SpecSb_delete_4,
+    `EtnaLean.BST.Gen.Sb_delete_5, `EtnaLean.BST.Gen.SpecSb_delete_5,
+    `EtnaLean.BST.Gen.Sb_union_6, `EtnaLean.BST.Gen.SpecSb_union_6,
+    `EtnaLean.BST.Gen.Sb_union_7, `EtnaLean.BST.Gen.SpecSb_union_7,
+    `EtnaLean.BST.Gen.Sb_union_8, `EtnaLean.BST.Gen.SpecSb_union_8,
+    `EtnaLean.BST.Lib.AList, `EtnaLean.BST.Lib.Tree, `EtnaLean.BST.Lib.Sf,
+    `EtnaLean.BST.Findings, `EtnaLean.BST.Claims.Union6Assoc,
+    `EtnaLean.BST.Claims.insert_1.Pred, `EtnaLean.BST.Claims.insert_1.Claims,
+    `EtnaLean.BST.Claims.insert_2.Pred, `EtnaLean.BST.Claims.insert_2.Claims,
+    `EtnaLean.BST.Claims.insert_3.Pred, `EtnaLean.BST.Claims.insert_3.Claims,
+    `EtnaLean.BST.Claims.delete_4.Pred, `EtnaLean.BST.Claims.delete_4.Claims,
+    `EtnaLean.BST.Claims.delete_5.Pred, `EtnaLean.BST.Claims.delete_5.Claims,
+    `EtnaLean.BST.Claims.union_6.Pred, `EtnaLean.BST.Claims.union_6.Claims,
+    `EtnaLean.BST.Claims.union_7.Pred, `EtnaLean.BST.Claims.union_7.Claims,
+    `EtnaLean.BST.Claims.union_8.Pred, `EtnaLean.BST.Claims.union_8.Win,
+    `EtnaLean.BST.Claims.union_8.Claims]
