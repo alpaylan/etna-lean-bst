@@ -145,8 +145,10 @@ license file; the header of `Gen.lean` names the source too.
   so for `k = 0` the left subtree may repeat key 0: about 8% of the base runs' inputs are not BSTs and
   are discarded.
 - `basaltByInsertion`: `Tree.genByInsertion 0 20`: Basalt's `listOf` key-value pairs (keys in
-  `[0, 20]`, values in `[0, 99]`) inserted into `E` with the active `Impl.insert`, so with the mutant's
-  `insert` when an `insert_*` mutant is active, as in the original.
+  `[0, 20]`, values in `[0, 99]`) inserted into `E` with `genInsert`, a generator-only copy of the
+  correct `insert` that marauders does not mutate. The original inserts with the implementation under
+  test; here, as in this workload's other generators, the input distribution does not depend on the
+  active mutant.
 
 Each property draws its arguments in its argument order, the trees from the generator and every `Nat`
 uniform in `[0, 10]` (`chooseNat 0 10`, as the Plausible strategies' `Gen.chooseNat` at the default
