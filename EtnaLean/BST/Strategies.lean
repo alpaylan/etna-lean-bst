@@ -18,6 +18,7 @@ namespace BST.Strategies
 open Plausible BST Tree Etna
 
 deriving instance Arbitrary for Tree
+deriving instance Shrinkable for Tree
 
 /-- `gen_bst s lo hi`: a BST with keys in the open interval `(lo, hi)`. -/
 def genBst : Nat → Nat → Nat → Gen Tree
