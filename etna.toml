@@ -19,22 +19,22 @@ mutations = ["insert_1"]
 tasks = [
   { property = "InsertPost", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 5 0 (BST.Tree.E)) 0 5 0)" }, { input = "((BST.Tree.T (BST.Tree.E) 7 0 (BST.Tree.E)) 0 7 0)" }] },
   { property = "InsertModel", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) 1 0)" }, { input = "((BST.Tree.T (BST.Tree.E) 1 0 (BST.Tree.E)) 0 0)" }] },
-  { property = "InsertInsert", witnesses = [{ input = "(BST.Tree.E 0 1 0 0)" }, { input = "(BST.Tree.E 0 1 0 0)" }] },
-  { property = "InsertUnion", witnesses = [{ input = "(BST.Tree.E (BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) 1 0)" }, { input = "(BST.Tree.E (BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) 1 0)" }] },
+  { property = "InsertInsert", witnesses = [{ input = "(BST.Tree.E 0 1 0 0)" }] },
+  { property = "InsertUnion", witnesses = [{ input = "(BST.Tree.E (BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) 1 0)" }] },
   { property = "DeleteInsert", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) 8 8 0)" }, { input = "((BST.Tree.T (BST.Tree.E) 1 0 (BST.Tree.E)) 0 0 0)" }] },
-  { property = "UnionDeleteInsert", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) BST.Tree.E 1 0)" }, { input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) BST.Tree.E 1 0)" }] },
+  { property = "UnionDeleteInsert", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) BST.Tree.E 1 0)" }] },
 ]
 
 [[tasks]]
 mutations = ["insert_2"]
 tasks = [
   { property = "InsertPost", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 1 0 (BST.Tree.E)) 2 1 1)" }, { input = "((BST.Tree.T (BST.Tree.E) 7 0 (BST.Tree.E)) 9 7 1)" }] },
-  { property = "InsertModel", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) 1 0)" }, { input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) 1 0)" }] },
-  { property = "InsertInsert", witnesses = [{ input = "(BST.Tree.E 0 1 0 0)" }, { input = "(BST.Tree.E 0 1 0 0)" }] },
+  { property = "InsertModel", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) 1 0)" }] },
+  { property = "InsertInsert", witnesses = [{ input = "(BST.Tree.E 0 1 0 0)" }] },
   { property = "InsertDelete", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 1 0 (BST.Tree.E)) 2 1 0)" }, { input = "((BST.Tree.T (BST.Tree.E) 7 0 (BST.Tree.E)) 9 7 0)" }] },
-  { property = "InsertUnion", witnesses = [{ input = "(BST.Tree.E (BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) 1 0)" }, { input = "(BST.Tree.E (BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) 1 0)" }] },
+  { property = "InsertUnion", witnesses = [{ input = "(BST.Tree.E (BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) 1 0)" }] },
   { property = "DeleteInsert", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 1 0 (BST.Tree.E)) 1 2 0)" }, { input = "((BST.Tree.T (BST.Tree.E) 0 1 (BST.Tree.E)) 0 1 0)" }] },
-  { property = "UnionDeleteInsert", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) BST.Tree.E 1 0)" }, { input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) BST.Tree.E 1 0)" }] },
+  { property = "UnionDeleteInsert", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) BST.Tree.E 1 0)" }] },
 ]
 
 [[tasks]]
@@ -52,12 +52,12 @@ tasks = [
 mutations = ["delete_4"]
 tasks = [
   { property = "DeletePost", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 9 0 (BST.Tree.E)) 0 9)" }, { input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) 1 0)" }] },
-  { property = "DeleteModel", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) 1)" }, { input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) 1)" }] },
-  { property = "InsertDelete", witnesses = [{ input = "(BST.Tree.E 0 1 0)" }, { input = "(BST.Tree.E 0 1 0)" }] },
-  { property = "DeleteInsert", witnesses = [{ input = "(BST.Tree.E 0 1 0)" }, { input = "(BST.Tree.E 0 1 0)" }] },
+  { property = "DeleteModel", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) 1)" }] },
+  { property = "InsertDelete", witnesses = [{ input = "(BST.Tree.E 0 1 0)" }] },
+  { property = "DeleteInsert", witnesses = [{ input = "(BST.Tree.E 0 1 0)" }] },
   { property = "DeleteDelete", witnesses = [{ input = "((BST.Tree.T (BST.Tree.T (BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) 8 0 (BST.Tree.E)) 9 0 (BST.Tree.E)) 9 8)" }] },
   { property = "DeleteUnion", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 4 0 (BST.Tree.E)) (BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) 4)" }, { input = "((BST.Tree.T (BST.Tree.E) 2 0 (BST.Tree.E)) (BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) 2)" }] },
-  { property = "UnionDeleteInsert", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) BST.Tree.E 1 0)" }, { input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) BST.Tree.E 1 0)" }] },
+  { property = "UnionDeleteInsert", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) BST.Tree.E 1 0)" }] },
 ]
 
 [[tasks]]
@@ -77,10 +77,10 @@ tasks = [
   { property = "UnionValid", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 1 0 (BST.Tree.E)) (BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)))" }, { input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) (BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)))" }] },
   { property = "UnionPost", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 5 0 (BST.Tree.E)) (BST.Tree.T (BST.Tree.E) 2 0 (BST.Tree.E)) 2)" }, { input = "((BST.Tree.T (BST.Tree.E) 1 0 (BST.Tree.E)) (BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) 0)" }] },
   { property = "UnionModel", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 1 0 (BST.Tree.E)) (BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)))" }, { input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) (BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)))" }] },
-  { property = "InsertUnion", witnesses = [{ input = "(BST.Tree.E (BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) 0 0)" }, { input = "(BST.Tree.E (BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) 0 0)" }] },
+  { property = "InsertUnion", witnesses = [{ input = "(BST.Tree.E (BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)) 0 0)" }] },
   { property = "DeleteUnion", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 2 0 (BST.Tree.E)) (BST.Tree.T (BST.Tree.E) 2 0 (BST.Tree.E)) 2)" }] },
   { property = "UnionDeleteInsert", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 13 0 (BST.Tree.E)) BST.Tree.E 0 0)" }, { input = "((BST.Tree.T (BST.Tree.E) 1 0 (BST.Tree.E)) BST.Tree.E 0 0)" }] },
-  { property = "UnionUnionIdem", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)))" }, { input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)))" }] },
+  { property = "UnionUnionIdem", witnesses = [{ input = "((BST.Tree.T (BST.Tree.E) 0 0 (BST.Tree.E)))" }] },
 ]
 
 [[tasks]]

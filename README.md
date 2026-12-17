@@ -102,8 +102,8 @@ workload does (below).
 `results/bst-seed0.jsonl`: every (variant, property, strategy), seed 0, size 10, 10^5 attempts
 per run (the variant field there is the mutant's name: the campaign ran on the per-mutant
 modules of the monorepo port; the campaign predates the `status` field). `etna.toml` lists, per
-mutation, the properties the campaign found, with one witness per strategy that found it: the
-shrunk counterexample of that seed-0 campaign row (the row rerun with the mutant activated, same
+mutation, the properties the campaign found, with the distinct shrunk witnesses of the strategies that
+found it: the shrunk counterexample of that seed-0 campaign row (the row rerun with the mutant activated, same
 seed, size and attempts, plus `--shrink`; the runner's `repr`s with whitespace collapsed, each
 non-atomic argument in parentheses, in argument order).
 
